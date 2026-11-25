@@ -5,11 +5,29 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
-import { useEffect, useState } from "react";
 import type { Route } from "./+types/root";
 import "./app.css";
+
+/**
+ * The state every intro-animated element starts from. Declared here so it
+ * is live on the first paint; GSAP then animates each one to its resting
+ * value. Gated on `.js` so no-JS visitors get the resting state directly,
+ * and overridden under reduced motion for the same reason.
+ */
+const CRITICAL_CSS = `
+html, body { background: #000; }
+.js .reveal { opacity: 0; transform: translateY(1.6rem); }
+.js .hero-bar { opacity: 0.06; }
+.js .hero-logo { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; }
+  .js .hero-bar { opacity: 0.3; }
+  .js .hero-logo { opacity: 0.14; }
+}
+`;
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -33,37 +51,36 @@ export function Layout({
 }: {
   children: React.ReactNode;
 }) {
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    setLoaded(true);
-  }, []);
+  const { pathname } = useLocation();
+  const lang = pathname.startsWith("/en") ? "en" : "no";
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <meta charSet="utf-8" />
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1"
         />
+        {/* Runs before first paint so the pre-animation state below
+            applies immediately — no flash of the resting values. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js')",
+          }}
+        />
         <Meta />
         <Links />
+        {/* Critical, unlayered — wins over Tailwind utilities and is
+            present on the very first paint, even before app.css. */}
+        <style
+          dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }}
+        />
       </head>
-      <body
-        style={{
-          opacity: loaded ? 1 : 0,
-          transition: "opacity 0.2s ease-out",
-        }}
-      >
+      <body>
         {children}
         <ScrollRestoration />
         <Scripts />
-        <noscript>
-          <style>
-            {`
-              body { opacity: 1 !important; }
-            `}
-          </style>
-        </noscript>
       </body>
     </html>
   );

@@ -1,113 +1,206 @@
 @import "tailwindcss";
 
+/* ───────────────────────────────────────────────────────────
+   Design tokens
+   Derived from the logo ramp (#FFA945 → #FF8138 → #7D1E03)
+   and the hero glow (rgba(255, 219, 120, …)).
+   Every rule/divider on the page is a WARM hairline, never a
+   cold slate one — that is what ties structure to the gradient.
+   ─────────────────────────────────────────────────────────── */
 @theme {
   --font-sans:
     "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
     "Noto Color Emoji";
-}
 
-::-moz-selection {
-  /* Code for Firefox */
-  background: var(--color-orange-100) !important;
-  color: var(--color-slate-950) !important;
-}
-
-::selection {
-  background: color-mix(
-    in oklab,
-    var(--color-slate-900) 90%,
-    transparent
-  );
+  --color-line: rgba(254, 215, 170, 0.11);
+  --color-line-strong: rgba(254, 215, 170, 0.26);
+  --color-glow: rgba(255, 219, 120, 0.25);
+  --color-ember: #ffa945;
+  --color-ember-deep: #ff8138;
 }
 
 html,
 body {
-  @apply bg-black relative;
+  @apply relative bg-black;
+}
 
-  @media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
+  html {
     color-scheme: dark;
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.15s ease-out;
+::selection {
+  background: rgba(255, 169, 69, 0.28);
+  color: #fff;
 }
 
-.fade-in-delay {
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* ── Type primitives ─────────────────────────────────────── */
+
+/* Large headings pick up the glow: white at the top edge,
+   warm at the bottom, matching the light falling from above. */
+.display {
+  @apply font-extrabold tracking-tight;
+  text-wrap: balance;
+  background: linear-gradient(
+    168deg,
+    #ffffff 18%,
+    rgba(254, 215, 170, 0.72) 92%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ordinals (01–06, project indices) and periods. */
+.ordinal {
+  @apply text-xs font-semibold tracking-[0.18em] tabular-nums;
+  color: rgba(254, 215, 170, 0.5);
+}
+
+/* ── Row motif ───────────────────────────────────────────── */
+/* Shared by capability rows and work rows so the two sections
+   read as one system. Warm wash sweeps in from the left edge. */
+.row {
+  position: relative;
+  isolation: isolate;
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1.25rem;
+  z-index: -1;
+  border-radius: 0.75rem;
   opacity: 0;
-  animation: fadeInTo 0.15s ease-out;
-  animation-fill-mode: both;
-  animation-delay: 0.075s;
+  transition: opacity 0.45s ease;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 169, 69, 0.07),
+    rgba(255, 169, 69, 0.02) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.row:hover::before {
+  opacity: 1;
+}
+
+/* Warm tick that grows along the top rule on hover. */
+.row::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-ember),
+    transparent
+  );
+  transition: width 0.5s ease;
+  pointer-events: none;
+}
+
+.row:hover::after {
+  width: 5rem;
+}
+
+/* ── Hero ────────────────────────────────────────────────── */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: scale(0.99) translateY(5px);
-  }
-  50% {
-    opacity: 0.2;
-    transform: scale(0.95) translateY(5px);
+    transform: translateY(6px);
   }
 }
 
-@keyframes fadeInTo {
-  from {
-    opacity: 0;
-    transform: scale(0.99) translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0px);
-  }
+/* Thin scroll cue under the hero. Fades in at both ends so it has no
+   hard start or stop. */
+.scroll-cue {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(254, 215, 170, 0.5) 42%,
+    rgba(254, 215, 170, 0.14) 82%,
+    transparent
+  );
 }
 
-.box {
-  position: relative;
-  z-index: 1;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -500px;
-    border-radius: 50%;
-    z-index: -1;
-    opacity: 0;
-    transition: all 1s ease-out;
-    background: var(--color-orange-100);
-    animation: spin 6s linear infinite;
-  }
-  &:has(.gold:hover) {
-    &::before {
-      background: linear-gradient(
-        25deg,
-        var(--color-orange-100),
-        var(--color-orange-500)
-      );
-      opacity: 0.1;
-    }
-  }
-}
-a {
-  position: relative;
-  &::after {
-    content:;
-  }
+/* The rule the scroll cue descends into. Brightest directly beneath the
+   cue and dissolving toward both edges, so the vertical line disperses
+   into it instead of meeting it at a hard T. */
+.rule-fade {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-line) 20%,
+    var(--color-line-strong) 50%,
+    var(--color-line) 80%,
+    transparent
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in,
-  .fade-in-delay {
-    animation-duration: 0s !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 
-  .box::before {
-    animation: none !important;
-    transition-duration: 0s !important;
+  html {
+    scroll-behavior: auto !important;
   }
 }
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
+
+/* Tighter bleed for the denser capability grid. */
+.row--tight::before {
+  inset: 0 -0.75rem;
+}
+
+.row--tight:hover::after {
+  width: 3rem;
+}
+
+/* Animated underline for the contact address. */
+.ember-link {
+  position: relative;
+}
+
+.ember-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: linear-gradient(
+    90deg,
+    var(--color-ember),
+    var(--color-ember-deep),
+    transparent
+  );
+}
+
+.ember-link:hover::after,
+.ember-link:focus-visible::after {
+  transform: scaleX(1);
 }

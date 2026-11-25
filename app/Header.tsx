@@ -1,30 +1,24 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef, type ReactNode, type RefObject } from "react";
+import { Link } from "react-router";
+import { content, type Lang } from "~/content";
 import { usePrefersReducedMotion } from "~/usePrefersReducedMotion";
 
 export function Header(props: {
   logoRef: RefObject<SVGSVGElement | null>;
+  lang: Lang;
 }) {
+  const t = content[props.lang];
   const barRef = useRef<HTMLDivElement>(null);
   const prefersReduced = usePrefersReducedMotion();
   useGSAP(
     () => {
       if (prefersReduced) return;
-      const tl = gsap.timeline();
-      tl.fromTo(
-        props.logoRef.current,
-        {
-          opacity: 0,
-        },
-        {
-          opacity: 0,
-          duration: 1.5,
-        }
-      );
-      tl.to(props.logoRef.current, {
-        opacity: 0.1,
+      gsap.to(props.logoRef.current, {
+        opacity: 0.14,
         duration: 2,
+        delay: 1.5,
         ease: "elastic.out",
       });
     },
@@ -34,18 +28,10 @@ export function Header(props: {
   useGSAP(
     () => {
       if (prefersReduced) return;
-      const tl = gsap.timeline();
-      tl.fromTo(
-        barRef.current,
-        { opacity: 0.05 },
-        {
-          opacity: 0.05,
-          duration: 1.6,
-        }
-      );
-      tl.to(barRef.current, {
+      gsap.to(barRef.current, {
         opacity: 0.3,
         duration: 2,
+        delay: 1.6,
         ease: "elastic.out",
       });
     },
@@ -53,13 +39,26 @@ export function Header(props: {
   );
 
   return (
-    <div className="w-full h-64 sm:h-80 flex-col flex items-center justify-center relative text-center">
+    <header className="relative flex min-h-[60svh] w-full flex-col items-center sm:min-h-[66svh]">
+      {/* Orange bar at the very top — the page's light source. */}
       <div
-        className="h-2 bg-orange-200 opacity-30 w-full mb-auto"
+        className="hero-bar h-2 w-full bg-orange-200 opacity-30"
         ref={barRef}
       />
+      <div className="mx-auto flex w-full max-w-5xl justify-end px-6 pt-6 sm:px-8 sm:pt-8">
+        <Link
+          to={t.altLangPath}
+          hrefLang={t.altLang}
+          lang={t.altLang}
+          prefetch="intent"
+          className="z-30 border-b border-line-strong pb-1 text-[11px] font-semibold tracking-[0.22em] text-orange-50/65 uppercase transition-colors hover:border-ember hover:text-orange-100"
+        >
+          {t.altLangLabel}
+        </Link>
+      </div>
+      <div className="z-20 my-auto flex flex-col items-center px-6 py-10 text-center">
       <h1
-        className="text-5xl pb-3 sm:text-8xl overflow-hidden relative opacity-80 z-20 mb-auto font-extrabold text-white  animate-fade-in"
+        className="text-5xl pb-3 sm:text-8xl overflow-hidden relative opacity-80 z-20 font-extrabold text-white  animate-fade-in"
         aria-label="Ryfylke React"
       >
         <SlideInDR>R</SlideInDR>
@@ -73,17 +72,26 @@ export function Header(props: {
           <Donked delay={1.52}>R</Donked>eact
         </LightBlink>
       </h1>
+      </div>
+      <div
+        className="scroll-cue mb-6 h-14 w-px shrink-0"
+        aria-hidden="true"
+      />
       <svg
         ref={props.logoRef}
-        className="absolute z-10  opacity-20 w-24 select-none sm:w-40"
+        className="hero-logo pointer-events-none absolute top-1/2 left-1/2 z-10 w-28 -translate-x-1/2 -translate-y-1/2 opacity-[0.14] select-none sm:w-44"
         width="166"
         height="232"
         viewBox="0 0 166 232"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        aria-label="Illustrasjon i flat stil av en oransje vikingbåt som ser ut som en drage"
+        aria-label={
+          props.lang === "no"
+            ? "Illustrasjon i flat stil av en oransje vikingbåt som ser ut som en drage"
+            : "Flat-style illustration of an orange viking ship shaped like a dragon"
+        }
       >
-        <g clip-path="url(#clip0)">
+        <g clipPath="url(#clip0)">
           <path
             d="M158.638 146.096C166.611 172.791 131.403 205.759 95.4984 205.759C59.594 205.759 77.5925 171.461 64.0751 147.104C51.7044 124.814 96.7292 146.528 116.152 106.082C135.814 108.736 154.81 132.336 158.638 146.096Z"
             fill="url(#paint0_linear)"
@@ -111,8 +119,8 @@ export function Header(props: {
             y2="165.051"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#FFA945" />
-            <stop offset="1" stop-color="#7D1E03" />
+            <stop stopColor="#FFA945" />
+            <stop offset="1" stopColor="#7D1E03" />
           </linearGradient>
           <linearGradient
             id="paint1_linear"
@@ -122,8 +130,8 @@ export function Header(props: {
             y2="163.696"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#FF8138" />
-            <stop offset="1" stop-color="#FFA945" />
+            <stop stopColor="#FF8138" />
+            <stop offset="1" stopColor="#FFA945" />
           </linearGradient>
           <linearGradient
             id="paint2_linear"
@@ -133,15 +141,15 @@ export function Header(props: {
             y2="17.7021"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#FF5B09" stop-opacity="0" />
-            <stop offset="1" stop-color="#FF5858" />
+            <stop stopColor="#FF5B09" stopOpacity="0" />
+            <stop offset="1" stopColor="#FF5858" />
           </linearGradient>
           <clipPath id="clip0">
             <rect width="166" height="232" fill="white" />
           </clipPath>
         </defs>
       </svg>
-    </div>
+    </header>
   );
 }
 
