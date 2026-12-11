@@ -22,10 +22,14 @@ html, body { background: #000; }
 .js .reveal { opacity: 0; transform: translateY(1.6rem); }
 .js .hero-bar { opacity: 0.06; }
 .js .hero-logo { opacity: 0; }
+.js .site-shell { --light-level: 0; }
+.js .hero-glow { opacity: 0; transform: scale(0.32); }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; }
   .js .hero-bar { opacity: 0.3; }
-  .js .hero-logo { opacity: 0.14; }
+  .js .hero-logo { opacity: 1; }
+  .js .site-shell { --light-level: 1 !important; }
+  .js .hero-glow { opacity: 1 !important; transform: none !important; }
 }
 `;
 
@@ -54,7 +58,7 @@ export function Layout({
   const { pathname } = useLocation();
   const lang = pathname.startsWith("/en") ? "en" : "no";
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta

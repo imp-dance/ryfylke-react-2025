@@ -116,6 +116,93 @@ body {
 }
 
 /* ── Hero ────────────────────────────────────────────────── */
+/* The isolated page keeps these negative layers above the body background.
+   Clip only horizontal decoration; the light itself spans the viewport. */
+.site-shell {
+  overflow-x: clip;
+}
+
+/* Dim the logo's paint instead of making its silhouette transparent. */
+.hero-logo {
+  filter: brightness(0.24) saturate(0.75);
+}
+
+.hero-light-position {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1050px;
+  transform-origin: 50% 0;
+}
+
+.hero-glow {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 0;
+  background: radial-gradient(
+    ellipse 90% 85% at 38% 0%,
+    rgba(255, 219, 158, 0.22),
+    rgba(255, 169, 69, 0.085) 35%,
+    transparent 72%
+  );
+}
+
+.ambient-light,
+.section-light::before {
+  opacity: var(--light-level, 1);
+}
+
+.light-wash {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 169, 69, 0.025),
+    rgba(255, 169, 69, 0.012) 45%,
+    rgba(255, 129, 56, 0.02)
+  );
+}
+
+.light-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 169, 69, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 169, 69, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 65% 750px at 50% 0%, #000, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 65% 750px at 50% 0%, #000, transparent);
+}
+
+.section-light {
+  position: relative;
+}
+
+.section-light::before {
+  content: "";
+  position: absolute;
+  top: -160px;
+  bottom: -160px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.section-light--work::before {
+  background: radial-gradient(
+    ellipse 75% 65% at 110% 35%,
+    rgba(255, 169, 69, 0.13),
+    transparent 85%
+  );
+}
+
+.section-light--contact::before {
+  background: radial-gradient(
+    ellipse 80% 80% at -10% 75%,
+    rgba(255, 129, 56, 0.15),
+    transparent 85%
+  );
+}
+
 .animate-fade-in {
   animation: fadeIn 0.4s ease-out both;
 }

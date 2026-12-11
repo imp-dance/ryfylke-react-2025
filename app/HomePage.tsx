@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { content, type Lang } from "~/content";
-import { Header } from "~/Header";
+import { Header, HEADER_IMPACT_DELAY } from "~/Header";
 import { usePrefersReducedMotion } from "~/usePrefersReducedMotion";
 import { WorkRow } from "~/WorkRow";
 
@@ -23,6 +23,35 @@ export function HomePage(props: { lang: Lang }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const prefersReduced = usePrefersReducedMotion();
   const mouse = useMousePosition();
+
+  // The letter impact brings up the hero light, then the room's ambient light.
+  useGSAP(
+    () => {
+      if (prefersReduced) return;
+      gsap.fromTo(
+        ".hero-glow",
+        { opacity: 0, scale: 0.32 },
+        {
+          opacity: 1,
+          scale: 1,
+          delay: HEADER_IMPACT_DELAY,
+          duration: 1.8,
+          ease: "power3.out",
+        },
+      );
+      gsap.fromTo(
+        rootRef.current,
+        { "--light-level": 0 },
+        {
+          "--light-level": 1,
+          delay: HEADER_IMPACT_DELAY + 0.12,
+          duration: 2.2,
+          ease: "power2.out",
+        },
+      );
+    },
+    { dependencies: [prefersReduced], scope: rootRef, revertOnUpdate: true },
+  );
 
   // Logo drifts with the cursor and nudges the glow behind it.
   useGSAP(
@@ -39,7 +68,6 @@ export function HomePage(props: { lang: Lang }) {
       gsap.to(logoRef.current, {
         rotate: swing * 0.1,
         scale,
-        opacity: scale * 0.14,
         duration: 2,
       });
       gsap.to("#topFadeDecor", {
@@ -78,7 +106,7 @@ export function HomePage(props: { lang: Lang }) {
   return (
     <div
       ref={rootRef}
-      className="relative flex min-h-screen w-full flex-col"
+      className="site-shell relative isolate flex min-h-screen w-full flex-col"
     >
       <BackgroundDecor />
       <Header logoRef={logoRef} lang={props.lang} />
@@ -127,7 +155,7 @@ export function HomePage(props: { lang: Lang }) {
         </section>
 
         {/* Work -------------------------------------------------- */}
-        <section className="border-t border-line py-16 sm:py-20 lg:py-24">
+        <section className="section-light section-light--work border-t border-line py-16 sm:py-20 lg:py-24">
           <SectionHeading>{t.projects.heading}</SectionHeading>
           <div className="mt-10">
             {t.projects.items.map((project, i) => (
@@ -141,22 +169,24 @@ export function HomePage(props: { lang: Lang }) {
         </section>
 
         {/* Contact ----------------------------------------------- */}
-        <section className="reveal border-t border-line py-16 sm:py-20 lg:py-24">
-          <h2 className="display max-w-3xl text-3xl leading-[1.08] sm:text-5xl lg:text-6xl">
-            {t.contact.heading}
-          </h2>
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-orange-50/70 sm:text-base">
-            {t.contact.lead}
-          </p>
-          <a
-            href={`mailto:${t.contact.emailLabel}`}
-            className="ember-link mt-10 inline-flex items-baseline gap-3 text-xl font-extrabold tracking-tight text-orange-100 transition-colors hover:text-white sm:text-3xl lg:text-4xl"
-          >
-            {t.contact.emailLabel}
-            <span aria-hidden="true" className="text-[0.55em]">
-              ↗
-            </span>
-          </a>
+        <section className="section-light section-light--contact border-t border-line py-16 sm:py-20 lg:py-24">
+          <div className="reveal">
+            <h2 className="display max-w-3xl text-3xl leading-[1.08] sm:text-5xl lg:text-6xl">
+              {t.contact.heading}
+            </h2>
+            <p className="mt-6 max-w-xl text-sm leading-relaxed text-orange-50/70 sm:text-base">
+              {t.contact.lead}
+            </p>
+            <a
+              href={`mailto:${t.contact.emailLabel}`}
+              className="ember-link mt-10 inline-flex items-baseline gap-3 text-xl font-extrabold tracking-tight text-orange-100 transition-colors hover:text-white sm:text-3xl lg:text-4xl"
+            >
+              {t.contact.emailLabel}
+              <span aria-hidden="true" className="text-[0.55em]">
+                ↗
+              </span>
+            </a>
+          </div>
         </section>
       </main>
 
@@ -199,50 +229,18 @@ function SectionHeading(props: { children: ReactNode }) {
 function BackgroundDecor() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-black"
       aria-hidden="true"
     >
+      <div id="topFadeDecor" className="hero-light-position">
+        <div className="hero-glow" />
+      </div>
+      <div className="ambient-light absolute inset-0">
+        <div className="light-grid absolute inset-0" />
+        <div className="light-wash absolute inset-0" />
+      </div>
       <div
-        id="topFadeDecor"
-        className="absolute inset-0 origin-top"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, var(--color-glow), transparent 70%), #000000",
-        }}
-      />
-      {/* Grid is masked to the glow, so structure fades as the light does. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(255, 169, 69, 0.1) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255, 169, 69, 0.1) 1px, transparent 1px)`,
-          backgroundSize: "32px 32px",
-          maskImage:
-            "radial-gradient(ellipse 100% 72% at 50% 0%, #000 14%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 100% 72% at 50% 0%, #000 14%, transparent 100%)",
-        }}
-      />
-      {/* A faint warm wash persists the whole way down, so the page
-          never falls to dead black between the two glows. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(255, 169, 69, 0.065) 0%, rgba(255, 169, 69, 0.038) 32%, rgba(255, 129, 56, 0.024) 68%, rgba(255, 129, 56, 0.012) 100%)",
-        }}
-      />
-      {/* Ember at the foot of the page, anchoring the contact block. */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-[55vh]"
-        style={{
-          background:
-            "radial-gradient(ellipse 65% 100% at 50% 100%, rgba(255, 129, 56, 0.16), transparent 72%)",
-        }}
-      />
-      <div
-        className="absolute inset-0 opacity-[0.17] mix-blend-overlay"
+        className="absolute inset-0 opacity-[0.06] mix-blend-overlay"
         style={{ background: NOISE }}
       />
     </div>

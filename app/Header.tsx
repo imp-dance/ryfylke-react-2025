@@ -5,6 +5,8 @@ import { Link } from "react-router";
 import { content, type Lang } from "~/content";
 import { usePrefersReducedMotion } from "~/usePrefersReducedMotion";
 
+export const HEADER_IMPACT_DELAY = 1.52;
+
 export function Header(props: {
   logoRef: RefObject<SVGSVGElement | null>;
   lang: Lang;
@@ -16,7 +18,7 @@ export function Header(props: {
     () => {
       if (prefersReduced) return;
       gsap.to(props.logoRef.current, {
-        opacity: 0.14,
+        opacity: 1,
         duration: 2,
         delay: 1.5,
         ease: "elastic.out",
@@ -69,7 +71,7 @@ export function Header(props: {
         <DD delay={0.4}>k</DD>
         <PlompOut delay={0.4}>e</PlompOut>{" "}
         <LightBlink>
-          <Donked delay={1.52}>R</Donked>eact
+          <Donked delay={HEADER_IMPACT_DELAY}>R</Donked>eact
         </LightBlink>
       </h1>
       </div>
@@ -79,7 +81,7 @@ export function Header(props: {
       />
       <svg
         ref={props.logoRef}
-        className="hero-logo pointer-events-none absolute top-1/2 left-1/2 z-10 w-28 -translate-x-1/2 -translate-y-1/2 opacity-[0.14] select-none sm:w-44"
+        className="hero-logo pointer-events-none absolute top-1/2 left-1/2 z-10 w-28 -translate-x-1/2 -translate-y-1/2 opacity-100 select-none sm:w-44"
         width="166"
         height="232"
         viewBox="0 0 166 232"

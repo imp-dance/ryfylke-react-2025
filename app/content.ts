@@ -127,21 +127,17 @@ export const content: Record<Lang, Content> = {
       heading: "Utvalgte prosjekter",
       items: [
         {
-          client: "Telenor Cybersecurity",
-          period: "2021–2024",
-          role: "Frontend-konsulent",
+          client: "Koding.no",
+          period: "2026–nå",
+          role: "Grunnlegger & utvikler",
           description:
-            "Verktøy for logganalyse og korrelasjon av hendelsesdata fra maskinvare og programvare. Jeg bygde de interne komponentene for datautforskning og visualisering, satte opp testing og dokumentasjon, og loset nye utviklere inn i kodebasen. Firmaets aller første kontrakt — og fortsatt det prosjektet jeg har lært mest av.",
-          tags: [
-            "Datavisualisering",
-            "React",
-            "TypeScript",
-            "Testing",
-          ],
+            "Interaktive kodekurs på norsk, etter mantraet «lær det ved å lage det». Kurs med oppgaver, lekeplasser og visualiseringer, et kodeverksted i nettleseren, fellesskap og Feide-pålogging for skoler. Startet som et åpen kildekode-initiativ i 2023 og relansert som en fullverdig læringsplattform.",
+          tags: ["React Router", "Cloudflare", "Stripe", "Feide"],
           links: [
+            { label: "koding.no", href: "https://koding.no" },
             {
               label: "Les mer",
-              href: "https://haakon.dev/portfolio/telenor",
+              href: "https://haakon.dev/portfolio/koding-no-relaunch",
             },
           ],
         },
@@ -166,17 +162,21 @@ export const content: Record<Lang, Content> = {
           ],
         },
         {
-          client: "Koding.no",
-          period: "2023–nå",
-          role: "Grunnlegger & utvikler",
+          client: "Telenor Cybersecurity",
+          period: "2021–2024",
+          role: "Frontend-konsulent",
           description:
-            "Interaktive kodekurs på norsk, etter mantraet «lær det ved å lage det». Kurs med oppgaver, lekeplasser og visualiseringer, et kodeverksted i nettleseren, fellesskap og Feide-pålogging for skoler. Startet som et åpen kildekode-initiativ i 2023 og relansert som en fullverdig læringsplattform.",
-          tags: ["React Router", "Cloudflare", "Stripe", "Feide"],
+            "Verktøy for logganalyse og korrelasjon av hendelsesdata fra maskinvare og programvare. Jeg bygde de interne komponentene for datautforskning og visualisering, satte opp testing og dokumentasjon, og loset nye utviklere inn i kodebasen. Firmaets aller første kontrakt — og fortsatt det prosjektet jeg har lært mest av.",
+          tags: [
+            "Datavisualisering",
+            "React",
+            "TypeScript",
+            "Testing",
+          ],
           links: [
-            { label: "koding.no", href: "https://koding.no" },
             {
               label: "Les mer",
-              href: "https://haakon.dev/portfolio/koding-no-relaunch",
+              href: "https://haakon.dev/portfolio/telenor",
             },
           ],
         },
@@ -251,21 +251,17 @@ export const content: Record<Lang, Content> = {
       heading: "Selected work",
       items: [
         {
-          client: "Telenor Cybersecurity",
-          period: "2021–2024",
-          role: "Frontend consultant",
+          client: "Koding.no",
+          period: "2026–now",
+          role: "Founder & developer",
           description:
-            "Tooling for log analysis and correlation of event data from hardware and software. I built the in-house components for data exploration and visualisation, set up testing and documentation, and onboarded new developers into the codebase. My company's very first contract — and still the project I have learned the most from.",
-          tags: [
-            "Data visualisation",
-            "React",
-            "TypeScript",
-            "Testing",
-          ],
+            "Interactive coding courses in Norwegian, built around the idea of “learn it by making it”. Courses with exercises, playgrounds and visualisations, an in-browser code workshop, a community, and Feide login for schools. Started as an open source initiative in 2023 and relaunched as a full learning platform.",
+          tags: ["React Router", "Cloudflare", "Stripe", "Feide"],
           links: [
+            { label: "koding.no", href: "https://koding.no" },
             {
               label: "Case study",
-              href: "https://haakon.dev/portfolio/telenor",
+              href: "https://haakon.dev/portfolio/koding-no-relaunch",
             },
           ],
         },
@@ -290,17 +286,21 @@ export const content: Record<Lang, Content> = {
           ],
         },
         {
-          client: "Koding.no",
-          period: "2023–now",
-          role: "Founder & developer",
+          client: "Telenor Cybersecurity",
+          period: "2021–2024",
+          role: "Frontend consultant",
           description:
-            "Interactive coding courses in Norwegian, built around the idea of “learn it by making it”. Courses with exercises, playgrounds and visualisations, an in-browser code workshop, a community, and Feide login for schools. Started as an open source initiative in 2023 and relaunched as a full learning platform.",
-          tags: ["React Router", "Cloudflare", "Stripe", "Feide"],
+            "Tooling for log analysis and correlation of event data from hardware and software. I built the in-house components for data exploration and visualisation, set up testing and documentation, and onboarded new developers into the codebase. My company's very first contract — and still the project I have learned the most from.",
+          tags: [
+            "Data visualisation",
+            "React",
+            "TypeScript",
+            "Testing",
+          ],
           links: [
-            { label: "koding.no", href: "https://koding.no" },
             {
               label: "Case study",
-              href: "https://haakon.dev/portfolio/koding-no-relaunch",
+              href: "https://haakon.dev/portfolio/telenor",
             },
           ],
         },
